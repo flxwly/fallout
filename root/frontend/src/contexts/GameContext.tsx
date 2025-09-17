@@ -1,5 +1,5 @@
 import React, {createContext, useContext, useState} from 'react'
-import {supabase, type Level, type Task, type Option, type UserLevelProgress} from '../supabase/supabase.ts'
+import {supabase, type Level, type Task, type Option, type UserLevelProgress} from '../lib/supabase.ts'
 import {useAuth} from './AuthContext'
 
 interface GameContextType {

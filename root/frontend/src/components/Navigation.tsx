@@ -2,7 +2,7 @@ import React from 'react';
 import {Link, useLocation} from 'react-router-dom';
 import {useAuth} from '../contexts/AuthContext';
 import {Home, LogOut, RadioIcon as Radiation, Settings, Skull, User} from 'lucide-react';
-import {roles} from "../supabase/supabase.ts";
+import {roles} from "../lib/supabase.ts";
 
 export const Navigation: React.FC = () => {
     const {user, signOut} = useAuth();

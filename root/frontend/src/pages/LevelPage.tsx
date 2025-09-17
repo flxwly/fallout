@@ -6,7 +6,7 @@ import {AlertTriangle, ArrowLeft, Brain, CheckCircle, Lightbulb, Send, XCircle} 
 import {AnimatePresence, motion} from 'framer-motion';
 import {Mistral} from '@mistralai/mistralai';
 import toast from 'react-hot-toast';
-import {supabase} from "../supabase/supabase.ts";
+import {supabase} from "../lib/supabase.ts";
 
 type AIFeedback = {
     score: number;

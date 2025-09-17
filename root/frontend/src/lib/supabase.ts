@@ -1,5 +1,5 @@
 import { createClient } from '@supabase/supabase-js'
-import {Constants, type Database} from "../../db/database.types.ts"
+import {Constants, type Database} from "../../../db/database.types.ts"
 
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL
 const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY
