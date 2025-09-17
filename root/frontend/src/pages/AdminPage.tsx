@@ -25,7 +25,7 @@ import {
 import {motion} from 'framer-motion';
 import toast from 'react-hot-toast';
 import {useAuth} from '../contexts/AuthContext';
-import {supabase, type TaskType} from "../supabase/supabase.ts";
+import {supabase, type TaskType} from "../lib/supabase.ts";
 
 type LevelData = {
     id: string,

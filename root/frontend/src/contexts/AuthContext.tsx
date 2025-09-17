@@ -1,5 +1,5 @@
 import React, {createContext, useContext, useEffect, useState} from 'react'
-import {type Role, supabase, type UserProfile, type UserStats} from '../supabase/supabase.ts'
+import {type Role, supabase, type UserProfile, type UserStats} from '../lib/supabase.ts'
 import type {Session} from '@supabase/supabase-js'
 
 interface AuthContextType {
@@ -124,65 +124,6 @@ export function AuthProvider({children}: { children: React.ReactNode }) {
 
     const signIn = async (username: string, password: string) => {
         try {
-            // Handle demo credentials specially
-            if (username === 'admin' && password === 'admin123') {
-                // Create a demo admin session
-                const demoUser: UserProfile = {
-                    user_id: 'demo-admin-id',
-                    username: 'admin',
-                    email: 'admin@example.com',
-                    permission_level: "ADMIN",
-                    created_at: new Date().toISOString()
-                }
-                setUser(demoUser)
-                setStats({dose_msv: 0, knowledge_points: 0, user_id: 'demo-admin-id'})
-                const session: Session = {
-                    access_token: 'demo-token',
-                    refresh_token: 'demo-refresh',
-                    expires_in: 3600,
-                    token_type: 'bearer',
-                    user: {
-                        id: 'demo-admin-id',
-                        email: 'admin@example.com',
-                        created_at: new Date().toISOString(),
-                        updated_at: new Date().toISOString(),
-                        aud: 'authenticated',
-                        role: 'authenticated',
-                        app_metadata: {},
-                        user_metadata: {}
-                    }
-                }
-                setSession(session)
-                return {}
-            }
-            if (username === 'student1' && password === 'admin123') {
-                // Create a demo student session
-                const demoUser: UserProfile = {
-                    user_id: 'demo-student-id',
-                    username: 'student1',
-                    email: 'student1@example.com',
-                    permission_level: "STUDENT",
-                    created_at: new Date().toISOString()
-                }
-                setUser(demoUser)
-                setStats({dose_msv: 0, knowledge_points: 0, user_id: 'demo-student-id'})
-                setSession({
-                    access_token: 'demo-token',
-                    refresh_token: 'demo-refresh',
-                    expires_in: 3600,
-                    token_type: 'bearer',
-                    user: {
-                        id: 'demo-student-id',
-                        email: 'student1@example.com',
-                        created_at: new Date().toISOString(),
-                        updated_at: new Date().toISOString(),
-                        aud: 'authenticated',
-                        role: 'authenticated'
-                    }
-                } as Session)
-                return {}
-            }
-
             // For non-demo users, try the regular Supabase auth flow
             const {data: userData, error: userError} = await supabase
                 .from('user_profiles')

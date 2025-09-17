@@ -1,7 +1,7 @@
 import React from 'react';
 import { Navigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
-import { roles } from '../supabase/supabase';
+import { roles } from '../lib/supabase.ts';
 
 interface ProtectedRouteProps {
   children: React.ReactNode;

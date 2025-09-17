@@ -3,7 +3,7 @@ import {Link, Navigate} from 'react-router-dom';
 import {useAuth} from '../contexts/AuthContext';
 import {Shield, Lock, User, Mail} from 'lucide-react';
 import toast from 'react-hot-toast';
-import {roles} from "../supabase/supabase.ts";
+import {roles} from "../lib/supabase.ts";
 
 export const RegisterPage: React.FC = () => {
     const [username, setUsername] = useState('');

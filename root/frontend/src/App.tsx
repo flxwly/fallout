@@ -11,14 +11,28 @@ import {LevelPage} from './pages/LevelPage';
 import {ProfilePage} from './pages/ProfilePage';
 import {AdminPage} from './pages/AdminPage';
 import {ProtectedRoute} from './components/ProtectedRoute';
+import { useState, useEffect } from 'react';
+
 
 
 function App() {
 
+    // State to store the message from the backend
+    const [message, setMessage] = useState('');
+
+    // useEffect runs when the component mounts
+    useEffect(() => {
+        // Fetch data from our Express backend
+        fetch('http://localhost:3000/api/message')
+            .then((res) => res.json())
+            .then((data) => setMessage(data.message))
+            .catch((error) => console.error('Error fetching data:', error));
+    }, []); // The empty array means this effect runs only once
+
     return (
         <div className="bg-gray-100">
             <div className="bg-green-500 h-16">
-                <h1 className="text-center text-white text-3xl font-bold">Demo Version!</h1>
+                <h1 className="text-center text-white text-3xl font-bold">{message || "Loading..."}</h1>
             </div>
             <AuthProvider>
                 <GameProvider>
